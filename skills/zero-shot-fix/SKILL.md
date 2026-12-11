@@ -32,14 +32,14 @@ Done-when, by signal:
 | **Failing tests** | the gate test is green |
 | **Bug description** | the wrong behavior no longer occurs and a regression test covers it |
 | **Runtime error / stack trace** | the error no longer reproduces when the app runs |
-| **Spec/code drift** | qa-auditor (drift mode) reports CLEAN (see also `/zero-shot-sync`) |
+| **Spec/code drift** | qa-auditor (drift mode) reports CLEAN (see also `/0shot:sync`) |
 
 ## Step 2 — Fix (routed by the verdict)
 
 - **SPEC root cause** → invoke **spec-writer** to rewrite the spec section, then invoke the responsible generator(s) to redo the code toward the corrected spec.
 - **CODE root cause** → run the **code-generator** role per named surface — one invocation per surface the spec's layout declares (e.g. one for the backend source tree, one for the frontend/UI surface). They can run concurrently (delegated) or sequentially (inline) if the fix spans surfaces — disjoint paths either way.
 
-Give the generator the precise target, the responsible files, and the spec sections defining correct behavior. It fixes toward spec intent and adds/updates a regression test (for a bug in an external-service integration — LLM, API, store — the regression test runs against the real service with keys from `.env`). It must not mute a test or delete an assertion to go green; if spec and test genuinely conflict, it stops and reports (likely a spec bug → re-run Step 1 as SPEC, or suggest `/zero-shot-sync`).
+Give the generator the precise target, the responsible files, and the spec sections defining correct behavior. It fixes toward spec intent and adds/updates a regression test (for a bug in an external-service integration — LLM, API, store — the regression test runs against the real service with keys from `.env`). It must not mute a test or delete an assertion to go green; if spec and test genuinely conflict, it stops and reports (likely a spec bug → re-run Step 1 as SPEC, or suggest `/0shot:sync`).
 
 ## Step 3 — Verify (qa-auditor always; scope tiered by fix size)
 

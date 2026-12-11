@@ -12,5 +12,5 @@ role and is shared across Claude Code and Hermes. This file exists only so Claud
 Code can discover `qa-auditor` as a native sub-agent.
 
 If the path above shows a literal unexpanded `${CLAUDE_PLUGIN_ROOT}`, locate the
-installed `zero-shot-harness` plugin under `~/.claude/plugins/` and read
+installed `0shot` plugin under `~/.claude/plugins/` and read
 `support/agents/qa-auditor.md` from that plugin root instead.
