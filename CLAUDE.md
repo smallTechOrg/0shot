@@ -1,6 +1,6 @@
 # Claude Code — Entry Point
 
-This repo is the **zero-shot-harness**: a spec-first harness for building projects,
+This repo is **0shot** (formerly zero-shot-harness): a spec-first harness for building projects,
 AI-natively, shipped as a Claude Code plugin. It is *not* a project itself — the skills
 here operate on whatever project repo you point them at, on whatever stack the
 requirements pick. **There is no default stack and no required boilerplate.**
