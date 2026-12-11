@@ -6,7 +6,7 @@
 tap preserves the whole layout so those references resolve without any extra step:
 
 ```bash
-hermes skills tap add smallTechOrg/zero-shot-harness
+hermes skills tap add smallTechOrg/0shot
 /reload-skills        # or restart Hermes
 ```
 
@@ -14,10 +14,10 @@ hermes skills tap add smallTechOrg/zero-shot-harness
 shared `support/` tree where the installed skills expect it (`~/.hermes/support`):
 
 ```bash
-hermes skills install smallTechOrg/zero-shot-harness/skills/zero-shot-build --name zero-shot-build --yes
-hermes skills install smallTechOrg/zero-shot-harness/skills/zero-shot-fix   --name zero-shot-fix   --yes
-hermes skills install smallTechOrg/zero-shot-harness/skills/zero-shot-sync  --name zero-shot-sync  --yes
-git clone --depth 1 https://github.com/smallTechOrg/zero-shot-harness /tmp/zsh \
+hermes skills install smallTechOrg/0shot/skills/zero-shot-build --name zero-shot-build --yes
+hermes skills install smallTechOrg/0shot/skills/zero-shot-fix   --name zero-shot-fix   --yes
+hermes skills install smallTechOrg/0shot/skills/zero-shot-sync  --name zero-shot-sync  --yes
+git clone --depth 1 https://github.com/smallTechOrg/0shot /tmp/zsh \
   && rm -rf ~/.hermes/support && cp -R /tmp/zsh/support ~/.hermes/support && rm -rf /tmp/zsh
 ```
 

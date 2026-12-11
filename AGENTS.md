@@ -16,7 +16,7 @@ Three skills for spec-driven, AI-native project development, plus the shared
 ## Install (Hermes)
 
 ```bash
-hermes skills tap add smallTechOrg/zero-shot-harness
+hermes skills tap add smallTechOrg/0shot
 /reload-skills        # or restart Hermes
 ```
 

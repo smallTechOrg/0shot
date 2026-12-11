@@ -12,7 +12,7 @@ only the wrapper differs.
 ## Install
 
 ```
-/plugin marketplace add smallTechOrg/zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
 /plugin install 0shot@0shot
 ```
 

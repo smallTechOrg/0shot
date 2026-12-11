@@ -41,7 +41,7 @@ platform wrappers differ.
 ### Claude Code
 
 ```
-/plugin marketplace add smallTechOrg/zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
 /plugin install 0shot@0shot
 ```
 
@@ -67,14 +67,14 @@ old install and add the new one:
 ```
 /plugin uninstall zero-shot-harness@zero-shot-harness
 /plugin marketplace remove zero-shot-harness
-/plugin marketplace add smallTechOrg/zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
 /plugin install 0shot@0shot
 ```
 
 ### Hermes
 
 ```bash
-hermes skills tap add smallTechOrg/zero-shot-harness
+hermes skills tap add smallTechOrg/0shot
 /reload-skills        # or restart Hermes
 ```
 
@@ -84,7 +84,7 @@ Full instructions (per-skill install, `support/` placement, autonomy model) in
 **To uninstall:**
 
 ```bash
-hermes skills tap remove smallTechOrg/zero-shot-harness   # if tapped
+hermes skills tap remove smallTechOrg/0shot   # if tapped
 # or, if per-skill installed:
 hermes skills uninstall build fix sync
 rm -rf ~/.hermes/support
