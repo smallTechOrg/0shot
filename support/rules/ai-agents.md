@@ -41,7 +41,7 @@ These rules are never optional, never skipped, and must survive context compress
 
 8. **Every commit must be pushed immediately.** `git commit -m "..." && git push origin <branch>` is one indivisible action — a commit that isn't pushed doesn't exist. See `git.md`.
 
-9. **Builds never land on the default branch directly.** Everything a `/zero-shot-build` run produces lives on a feature branch cut from the current HEAD and is PR'd back to *the branch it was cut from* (`--base $base`) — never committed straight to `main`/`master`. The user merges PRs; the build never merges its own. See `git.md`.
+9. **Builds never land on the default branch directly.** Everything a `/0shot:build` run produces lives on a feature branch cut from the current HEAD and is PR'd back to *the branch it was cut from* (`--base $base`) — never committed straight to `main`/`master`. The user merges PRs; the build never merges its own. See `git.md`.
 
 10. **A PR must exist before the first feature-branch commit.** Open it right after the first push, **based on the branch you cut from** (`gh pr create --base "$base" --head feature/<slug>-<YYYYMMDD-HHMM>-v0.1`, where `$base` is the HEAD captured before `checkout -b`); every later push updates it. See `git.md`.
 
@@ -65,7 +65,7 @@ Complete all steps in order before writing any code:
 
 - [ ] Read `spec/roadmap.md` — know what you're building
 - [ ] Check if the spec is complete (no `<!-- FILL IN -->` markers in product spec files)
-  - If there is no `spec/` yet, or it is incomplete: tell the user to run `/zero-shot-build`; do not write application code
+  - If there is no `spec/` yet, or it is incomplete: tell the user to run `/0shot:build`; do not write application code
 - [ ] If spec is complete: read the full spec manifest (roadmap, architecture, capabilities, data, api, ui, agent) plus these rules and the patterns
 - [ ] Run `git status` — working tree must be clean before starting
 - [ ] **Branch from the current HEAD**: `base=$(git rev-parse --abbrev-ref HEAD)` then `git checkout -b feature/<slug>-$(date +%Y%m%d-%H%M)-v0.1` (the date-time slug keeps the branch name unique) — never `git checkout main` first (see `git.md`)

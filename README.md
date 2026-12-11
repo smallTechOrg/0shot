@@ -41,12 +41,12 @@ platform wrappers differ.
 ### Claude Code
 
 ```
-/plugin marketplace add smallTechOrg/zero-shot-harness
-/plugin install zero-shot-harness@zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
+/plugin install 0shot@0shot
 ```
 
 The three skills, four sub-agents, and the shared `support/` material all come with the
-plugin. Confirm with `/plugin` (it should list `zero-shot-harness` as enabled). Then do
+plugin. Confirm with `/plugin` (it should list `0shot` as enabled). Then do
 the one-time **[Claude Code autonomy setup](docs/claude-code-autonomy.md)** for each
 project you build in — without it, every build command raises a permission prompt and the
 "autonomous within a phase" promise breaks.
@@ -54,16 +54,27 @@ project you build in — without it, every build command raises a permission pro
 **To uninstall:**
 
 ```
-/plugin uninstall zero-shot-harness --scope project
-/plugin marketplace remove smallTechOrg/zero-shot-harness
+/plugin uninstall 0shot --scope project
+/plugin marketplace remove 0shot
 ```
 
 Use `--scope user` if you installed globally.
 
+**Upgrading from `zero-shot-harness` (≤ 0.3.0):** the plugin and marketplace were renamed
+to `0shot`, so commands are now `/0shot:build`, `/0shot:fix`, `/0shot:sync`. Remove the
+old install and add the new one:
+
+```
+/plugin uninstall zero-shot-harness@zero-shot-harness
+/plugin marketplace remove zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
+/plugin install 0shot@0shot
+```
+
 ### Hermes
 
 ```bash
-hermes skills tap add smallTechOrg/zero-shot-harness
+hermes skills tap add smallTechOrg/0shot
 /reload-skills        # or restart Hermes
 ```
 
@@ -73,7 +84,7 @@ Full instructions (per-skill install, `support/` placement, autonomy model) in
 **To uninstall:**
 
 ```bash
-hermes skills tap remove smallTechOrg/zero-shot-harness   # if tapped
+hermes skills tap remove smallTechOrg/0shot   # if tapped
 # or, if per-skill installed:
 hermes skills uninstall build fix sync
 rm -rf ~/.hermes/support

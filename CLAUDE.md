@@ -1,6 +1,6 @@
 # Claude Code — Entry Point
 
-This repo is the **zero-shot-harness**: a spec-first harness for building projects,
+This repo is **0shot** (formerly zero-shot-harness): a spec-first harness for building projects,
 AI-natively, shipped as a Claude Code plugin. It is *not* a project itself — the skills
 here operate on whatever project repo you point them at, on whatever stack the
 requirements pick. **There is no default stack and no required boilerplate.**
@@ -12,8 +12,8 @@ only the wrapper differs.
 ## Install
 
 ```
-/plugin marketplace add smallTechOrg/zero-shot-harness
-/plugin install zero-shot-harness@zero-shot-harness
+/plugin marketplace add smallTechOrg/0shot
+/plugin install 0shot@0shot
 ```
 
 Then, in the project you'll build in, set up autonomy once — copy the permissions preset
@@ -28,9 +28,9 @@ layer — the skill is the only artifact, so nothing can drift):
 
 | Skill | Purpose |
 |---------|---------|
-| `/zero-shot-build [idea]` | Idea → working, verified, phased project. Also adds a new capability. |
-| `/zero-shot-fix [target]` | Diagnose + fix a bug, error, failing test, or spec/code drift, then verify. |
-| `/zero-shot-sync [scope]` | Reconcile spec ↔ code so they match (spec wins), then verify. |
+| `/0shot:build [idea]` | Idea → working, verified, phased project. Also adds a new capability. |
+| `/0shot:fix [target]` | Diagnose + fix a bug, error, failing test, or spec/code drift, then verify. |
+| `/0shot:sync [scope]` | Reconcile spec ↔ code so they match (spec wins), then verify. |
 
 All three are manual (`disable-model-invocation: true`) — you invoke them; the model
 never auto-triggers them.
@@ -44,12 +44,12 @@ proves a minimal runnable skeleton via the **scaffold gate** before any feature 
 
 ```bash
 git init my-project && cd my-project && claude
-# then: /zero-shot-build <your idea>
+# then: /0shot:build <your idea>
 ```
 
 ## The team
 
-`/zero-shot-build` runs intake and the human testing gates in the root session, then
+`/0shot:build` runs intake and the human testing gates in the root session, then
 delegates each phase to **project-builder**, which plans the phase, fans out
 **code-generator** instances per independent slice — all in one message, maximum
 parallelism — and gates each slice with **qa-auditor** the moment it lands.

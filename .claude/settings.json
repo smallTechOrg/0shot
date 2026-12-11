@@ -1,5 +1,5 @@
 {
   "enabledPlugins": {
-    "zero-shot-harness@zero-shot-harness": true
+    "0shot@0shot": true
   }
 }

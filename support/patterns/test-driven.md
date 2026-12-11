@@ -21,7 +21,7 @@ If you wrote code before its test, you skipped Red. Delete the test you wrote af
 
 - A new capability starts with a test that fails because the capability doesn't exist yet.
 - A bug fix starts with a **regression test that reproduces the bug** — it must fail on the current code, then pass after the fix. A fix with no failing-first test is unverified; you cannot prove it fixed anything.
-- `/zero-shot-fix` follows this: reproduce → red test → fix → green → verify the rest of the suite still passes.
+- `/0shot:fix` follows this: reproduce → red test → fix → green → verify the rest of the suite still passes.
 
 ---
 
